@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectural Working Drawing — 35' × 34' Naksha</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #e2e8f0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #000;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #1e293b; }
+
+    .sheet {
+      width: 1060px;
+      max-width: 100%;
+      background: #fff;
+      border: 2px solid #000;
+      padding: 20px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .top-header h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .top-header p {
+      font-size: 11.5px;
+      margin-top: 2px;
+      color: #111;
+    }
+    .plot-badge {
+      border: 1.5px solid #000;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      background: #f8fafc;
+    }
+
+    .drawing-wrap {
+      width: 100%;
+      margin: 4px 0 12px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+
+    /* Bottom A-Z Schedules */
+    .schedules-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sched-box {
+      border: 1.5px solid #000;
+      font-size: 10.5px;
+      line-height: 1.4;
+    }
+    .sched-title {
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 8px;
+      border-bottom: 1.5px solid #000;
+      text-transform: uppercase;
+    }
+    .t-blue { background: #dbeafe; }
+    .t-amber { background: #fef3c7; }
+    .t-green { background: #dcfce7; }
+
+    .sched-body { padding: 6px 8px; }
+    table.mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+    table.mini th, table.mini td {
+      border-bottom: 1px solid #cbd5e1;
+      padding: 2.5px 4px;
+      text-align: left;
+    }
+    table.mini th { font-weight: 800; background: #f8fafc; }
+    ul.notes { padding-left: 14px; }
+    ul.notes li { margin-bottom: 3px; }
+
+    .footer-block {
+      margin-top: 10px;
+      border: 1.5px solid #000;
+      background: #fefce8;
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+    .footer-block h3 {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 3px;
+    }
+    .sig-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .sig-line {
+      border-top: 1px solid #000;
+      padding-top: 4px;
+      margin: 0 24px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; border: 1.5px solid #000; width: 100%; padding: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print / Save PDF (A4/A3 White Paper)</button>
+    <a class="btn" href="./blueprint_2d.html">Simple 2D Sheet</a>
+    <a class="btn" href="./index.html">Open 3D View</a>
+  </div>
+
+  <div class="sheet">
+    <!-- TOP HEADER -->
+    <div class="top-header">
+      <div>
+        <h1>वास्तु अनुसार निर्माण वर्किंग नक्सा (ARCHITECTURAL WORKING DRAWING)</h1>
+        <p>Plot Size: 35' × 34' (1,190 Sq.Ft) • East-Facing (30' Road) • 9" Outer Wall &amp; 4.5" Inner Wall • RCC Framed Structure</p>
+      </div>
+      <div class="plot-badge">
+        PLOT: 34'-11" (W) × 34'-1" (D)<br />
+        BUILT-UP: ~1,190 SQ.FT
+      </div>
+    </div>
+
+    <!-- MAIN ARCHITECTURAL PLAN SVG -->
+    <div class="drawing-wrap">
+      <svg viewBox="0 0 1040 820" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+          </marker>
+        </defs>
+
+        <!-- GRID BUBBLES TOP (A, B, C, D) -->
+        <g font-size="11" font-weight="800" text-anchor="middle">
+          <!-- Dimension line top -->
+          <line x1="120" y1="22" x2="820" y2="22" stroke="#000" stroke-width="1" />
+          <text x="470" y="16">कुल चौड़ाई (TOTAL WIDTH): 34'-11" (~35'-0")</text>
+
+          <!-- Sub-dimensions -->
+          <line x1="120" y1="42" x2="365" y2="42" stroke="#000" stroke-width="1" />
+          <text x="242" y="37" font-size="10">12'-0" (South)</text>
+          <line x1="365" y1="42" x2="585" y2="42" stroke="#000" stroke-width="1" />
+          <text x="475" y="37" font-size="10">10'-8" (Center)</text>
+          <line x1="585" y1="42" x2="820" y2="42" stroke="#000" stroke-width="1" />
+          <text x="702" y="37" font-size="10">10'-0" (North)</text>
+
+          <!-- Grid Circles A, B, C, D -->
+          <circle cx="127" cy="64" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="127" y="68">A</text>
+          <line x1="127" y1="75" x2="127" y2="755" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+
+          <circle cx="368" cy="64" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="368" y="68">B</text>
+          <line x1="368" y1="75" x2="368" y2="755" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+
+          <circle cx="589" cy="64" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="589" y="68">C</text>
+          <line x1="589" y1="75" x2="589" y2="755" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+
+          <circle cx="812" cy="64" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="812" y="68">D</text>
+          <line x1="812" y1="75" x2="812" y2="755" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+        </g>
+
+        <!-- GRID BUBBLES LEFT (4, 3, 2, 1) -->
+        <g font-size="11" font-weight="800" text-anchor="middle">
+          <text x="24" y="420" transform="rotate(-90 24 420)">कुल गहराई (TOTAL DEPTH): 34'-1" (~34'-0")</text>
+
+          <circle cx="72" cy="92" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="72" y="96">4</text>
+          <line x1="83" y1="92" x2="830" y2="92" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+
+          <text x="55" y="220" font-size="9.5" transform="rotate(-90 55 220)">13'-0"</text>
+
+          <circle cx="72" cy="350" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="72" y="354">3</text>
+          <line x1="83" y1="350" x2="830" y2="350" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+
+          <text x="55" y="405" font-size="9.5" transform="rotate(-90 55 405)">5'-10"</text>
+
+          <circle cx="72" cy="468" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="72" y="472">2</text>
+          <line x1="83" y1="468" x2="830" y2="468" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+
+          <text x="55" y="605" font-size="9.5" transform="rotate(-90 55 605)">13'-0"</text>
+
+          <circle cx="72" cy="738" r="11" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <text x="72" y="742">1</text>
+          <line x1="83" y1="738" x2="830" y2="738" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4,4" />
+        </g>
+
+        <!-- COMPASS ROSE (TOP RIGHT) -->
+        <g transform="translate(935, 115)" text-anchor="middle">
+          <circle cx="0" cy="0" r="34" fill="#fff" stroke="#000" stroke-width="1.5" />
+          <polygon points="0,-24 6,0 0,-6 -6,0" fill="#000" />
+          <polygon points="0,24 6,0 0,6 -6,0" fill="none" stroke="#000" stroke-width="1" />
+          <text x="0" y="-42" font-size="11" font-weight="800">W (पश्चिम)</text>
+          <text x="0" y="48" font-size="11" font-weight="800">E (पूर्व)</text>
+          <text x="-52" y="4" font-size="10" font-weight="800">S (दक्षिण)</text>
+          <text x="52" y="4" font-size="10" font-weight="800">N (उत्तर)</text>
+        </g>
+
+        <!-- MAIN FLOOR PLAN (X: 120..820 = 700px, Y: 85..745 = 660px) -->
+        <g transform="translate(120, 85)">
+          <!-- Outer 9" Wall Shell -->
+          <rect x="0" y="0" width="700" height="660" fill="#fff" stroke="#000" stroke-width="4" />
+
+          <!-- ROOMS -->
+          <!-- LEFT COLUMN (X: 14 to 244, width 230px = 12') -->
+          <rect x="14" y="14" width="230" height="248" fill="none" stroke="#000" stroke-width="2" /> <!-- MB1 -->
+          <rect x="14" y="270" width="111" height="110" fill="none" stroke="#000" stroke-width="2" /> <!-- Att Bath 1 -->
+          <rect x="133" y="270" width="111" height="110" fill="none" stroke="#000" stroke-width="2" /> <!-- Att Bath 2 -->
+          <rect x="14" y="388" width="230" height="258" fill="none" stroke="#000" stroke-width="2" /> <!-- MB2 -->
+
+          <!-- MIDDLE COLUMN (X: 252 to 466, width 214px = 10.7') -->
+          <rect x="252" y="14" width="90" height="60" fill="none" stroke="#000" stroke-width="2" /> <!-- Common WC -->
+          <rect x="252" y="82" width="90" height="118" fill="none" stroke="#000" stroke-width="2" /> <!-- Common Bath -->
+          <rect x="350" y="14" width="116" height="186" fill="none" stroke="#000" stroke-width="2" /> <!-- Stairs -->
+          <rect x="252" y="208" width="214" height="246" fill="none" stroke="#000" stroke-width="2" /> <!-- Dining -->
+          <rect x="252" y="462" width="214" height="184" fill="none" stroke="#000" stroke-width="2" /> <!-- Car Porch -->
+
+          <!-- RIGHT COLUMN (X: 474 to 686, width 212px = 10') -->
+          <rect x="474" y="14" width="212" height="196" fill="none" stroke="#000" stroke-width="2" /> <!-- Kitchen -->
+          <rect x="474" y="218" width="212" height="228" fill="none" stroke="#000" stroke-width="2" /> <!-- Living -->
+          <rect x="474" y="454" width="212" height="192" fill="none" stroke="#000" stroke-width="2" /> <!-- Guest -->
+
+          <!-- CLOCKWISE U-SHAPED STAIRS -->
+          <line x1="350" y1="68" x2="466" y2="68" stroke="#000" stroke-width="1.5" />
+          <line x1="408" y1="68" x2="408" y2="200" stroke="#000" stroke-width="1.5" />
+          <g stroke="#000" stroke-width="1">
+            <line x1="350" y1="84" x2="408" y2="84" />
+            <line x1="350" y1="99" x2="408" y2="99" />
+            <line x1="350" y1="114" x2="408" y2="114" />
+            <line x1="350" y1="129" x2="408" y2="129" />
+            <line x1="350" y1="144" x2="408" y2="144" />
+            <line x1="350" y1="159" x2="408" y2="159" />
+            <line x1="350" y1="174" x2="408" y2="174" />
+            <line x1="350" y1="189" x2="408" y2="189" />
+            <line x1="408" y1="90" x2="466" y2="90" />
+            <line x1="408" y1="112" x2="466" y2="112" />
+            <line x1="408" y1="134" x2="466" y2="134" />
+            <line x1="408" y1="156" x2="466" y2="156" />
+            <line x1="408" y1="178" x2="466" y2="178" />
+          </g>
+          <path d="M 379 194 L 379 42 L 437 42 L 437 180" fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#arr)" />
+          <text x="379" y="198" text-anchor="middle" font-size="8" font-weight="800">UP</text>
+          <text x="408" y="30" text-anchor="middle" font-size="7.5" font-weight="800">MID-LANDING 7'-2"</text>
+
+          <!-- KITCHEN COUNTER -->
+          <polyline points="474,174 510,174 510,50 686,50" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="4,3" />
+
+          <!-- DOORS & GATES WITH TAGS -->
+          <!-- G2: Back West Gate -->
+          <rect x="374" y="-2" width="68" height="18" fill="#fff" />
+          <line x1="374" y1="7" x2="442" y2="7" stroke="#000" stroke-width="2.5" />
+          <rect x="394" y="-14" width="28" height="13" fill="#fef08a" stroke="#000" stroke-width="0.8" />
+          <text x="408" y="-4" text-anchor="middle" font-size="8.5" font-weight="800">G2</text>
+
+          <!-- G1: Front Main Gate -->
+          <rect x="262" y="644" width="194" height="18" fill="#fff" />
+          <line x1="262" y1="653" x2="456" y2="653" stroke="#000" stroke-width="2.5" stroke-dasharray="8,4" />
+          <rect x="344" y="646" width="30" height="13" fill="#fef08a" stroke="#000" stroke-width="0.8" />
+          <text x="359" y="656" text-anchor="middle" font-size="8.5" font-weight="800">G1</text>
+
+          <!-- D1: Main Entrance Door -->
+          <rect x="268" y="452" width="70" height="12" fill="#fff" />
+          <line x1="268" y1="454" x2="268" y2="418" stroke="#000" stroke-width="1.8" />
+          <path d="M 268 418 A 35 35 0 0 1 303 454" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+          <rect x="292" y="451" width="22" height="12" fill="#fef08a" stroke="#000" stroke-width="0.8" />
+          <text x="303" y="460" text-anchor="middle" font-size="8" font-weight="800">D1</text>
+
+          <!-- D2: MB1 Door -->
+          <rect x="242" y="206" width="12" height="54" fill="#fff" />
+          <line x1="244" y1="206" x2="192" y2="206" stroke="#000" stroke-width="1.8" />
+          <path d="M 192 206 A 52 52 0 0 0 244 258" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- D2: MB2 Door -->
+          <rect x="242" y="392" width="12" height="54" fill="#fff" />
+          <line x1="244" y1="446" x2="192" y2="446" stroke="#000" stroke-width="1.8" />
+          <path d="M 192 446 A 52 52 0 0 1 244 392" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- D3: Att Bath 1 -->
+          <rect x="46" y="260" width="46" height="12" fill="#fff" />
+          <line x1="46" y1="270" x2="46" y2="316" stroke="#000" stroke-width="1.5" />
+          <path d="M 46 316 A 46 46 0 0 0 92 270" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- D3: Att Bath 2 -->
+          <rect x="166" y="378" width="46" height="12" fill="#fff" />
+          <line x1="166" y1="380" x2="166" y2="334" stroke="#000" stroke-width="1.5" />
+          <path d="M 166 334 A 46 46 0 0 1 212 380" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- D3: Common WC -->
+          <rect x="340" y="22" width="12" height="44" fill="#fff" />
+          <line x1="342" y1="22" x2="298" y2="22" stroke="#000" stroke-width="1.5" />
+          <path d="M 298 22 A 44 44 0 0 0 342 66" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- D3: Common Bath -->
+          <rect x="274" y="198" width="46" height="12" fill="#fff" />
+          <line x1="274" y1="200" x2="274" y2="154" stroke="#000" stroke-width="1.5" />
+          <path d="M 274 154 A 46 46 0 0 1 320 200" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- Open Arch to Stairs -->
+          <rect x="352" y="198" width="112" height="12" fill="#fff" />
+
+          <!-- D2: Kitchen Door -->
+          <rect x="464" y="144" width="12" height="54" fill="#fff" />
+          <line x1="474" y1="144" x2="526" y2="144" stroke="#000" stroke-width="1.8" />
+          <path d="M 526 144 A 52 52 0 0 1 474 198" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- Living Archway -->
+          <rect x="464" y="256" width="12" height="150" fill="#fff" />
+
+          <!-- D2: Guest Room Door -->
+          <rect x="484" y="444" width="56" height="12" fill="#fff" />
+          <line x1="484" y1="454" x2="484" y2="510" stroke="#000" stroke-width="1.8" />
+          <path d="M 484 510 A 56 56 0 0 0 540 454" fill="none" stroke="#000" stroke-width="0.9" stroke-dasharray="2,2" />
+
+          <!-- RCC COLUMNS (BLACK SQUARES AT GRID INTERSECTIONS) -->
+          <g fill="#000">
+            <!-- Row 4 (West) -->
+            <rect x="0" y="0" width="14" height="14" />
+            <rect x="241" y="0" width="14" height="14" />
+            <rect x="463" y="0" width="14" height="14" />
+            <rect x="686" y="0" width="14" height="14" />
+            <!-- Row 3 -->
+            <rect x="0" y="258" width="14" height="14" />
+            <rect x="241" y="258" width="14" height="14" />
+            <rect x="463" y="206" width="14" height="14" />
+            <rect x="686" y="206" width="14" height="14" />
+            <!-- Row 2 -->
+            <rect x="0" y="376" width="14" height="14" />
+            <rect x="241" y="376" width="14" height="14" />
+            <rect x="463" y="446" width="14" height="14" />
+            <rect x="686" y="446" width="14" height="14" />
+            <!-- Row 1 (East) -->
+            <rect x="0" y="646" width="14" height="14" />
+            <rect x="241" y="646" width="14" height="14" />
+            <rect x="463" y="646" width="14" height="14" />
+            <rect x="686" y="646" width="14" height="14" />
+          </g>
+
+          <!-- ROOM LABELS (HINDI + ENGLISH + EXACT SIZE) -->
+          <g text-anchor="middle" fill="#000">
+            <text x="129" y="122" font-size="11" font-weight="800">मास्टर बेडरूम 1</text>
+            <text x="129" y="137" font-size="11" font-weight="800">Master Bedroom 1</text>
+            <text x="129" y="152" font-size="10.5">12'-0" × 13'-0" (SW)</text>
+
+            <text x="69" y="322" font-size="9" font-weight="800">अटैच लैट-बाथ 1</text>
+            <text x="69" y="335" font-size="9">5'-10" × 5'-10"</text>
+
+            <text x="188" y="322" font-size="9" font-weight="800">अटैच लैट-बाथ 2</text>
+            <text x="188" y="335" font-size="9">5'-10" × 5'-10"</text>
+
+            <text x="129" y="510" font-size="11" font-weight="800">मास्टर बेडरूम 2</text>
+            <text x="129" y="525" font-size="11" font-weight="800">Master Bedroom 2</text>
+            <text x="129" y="540" font-size="10.5">12'-0" × 13'-0" (SE)</text>
+
+            <text x="297" y="42" font-size="8.5" font-weight="800">WC (लैट्रिन)</text>
+            <text x="297" y="54" font-size="8.5">4'-7" × 3'-0"</text>
+
+            <text x="297" y="136" font-size="8.5" font-weight="800">Bath (बाथरूम)</text>
+            <text x="297" y="149" font-size="8.5">4'-6" × 6'-4"</text>
+
+            <text x="359" y="325" font-size="11" font-weight="800">डाइनिंग एरिया (ब्रह्मस्थान)</text>
+            <text x="359" y="340" font-size="11" font-weight="800">Dining Area</text>
+            <text x="359" y="355" font-size="10.5">10'-8" × 12'-1"</text>
+
+            <text x="359" y="548" font-size="11" font-weight="800">कार पोर्च (Parking)</text>
+            <text x="359" y="564" font-size="10.5">10'-8" × 10'-0"</text>
+
+            <text x="580" y="106" font-size="11" font-weight="800">रसोईघर (Kitchen)</text>
+            <text x="580" y="121" font-size="10.5">10'-0" × 10'-0" (NW)</text>
+
+            <text x="580" y="325" font-size="11" font-weight="800">लिविंग हॉल (Living Hall)</text>
+            <text x="580" y="340" font-size="10.5">10'-0" × 11'-8" (North)</text>
+
+            <text x="580" y="545" font-size="11" font-weight="800">गेस्ट रूम (Guest Room)</text>
+            <text x="580" y="560" font-size="10.5">10'-0" × 10'-0" (NE)</text>
+          </g>
+
+          <!-- 30' EAST ROAD BAR -->
+          <rect x="0" y="675" width="700" height="28" fill="#cbd5e1" stroke="#000" stroke-width="1.5" />
+          <text x="350" y="694" text-anchor="middle" font-size="11.5" font-weight="800">मुख्य सड़क 30'-0" चौड़ी रोड (30 FT WIDE MAIN ROAD) — पूर्व मुखी प्रवेश द्वार (EAST FACING ENTRY)</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BOTTOM 3 SCHEDULE BOXES -->
+    <div class="schedules-grid">
+      <!-- 1. DOOR & WINDOW SCHEDULE -->
+      <div class="sched-box">
+        <div class="sched-title t-blue">दरवाजे व खिड़की विवरण तालिका (Door &amp; Window Schedule)</div>
+        <div class="sched-body">
+          <table class="mini">
+            <thead>
+              <tr><th>Tag</th><th>Location</th><th>Size (W × H)</th><th>Qty</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>G1</strong></td><td>Main Gate (East Road)</td><td>10'-4" × 5'-9"</td><td>1</td></tr>
+              <tr><td><strong>G2</strong></td><td>Back West Gate (Under Stairs)</td><td>3'-5" × 6'-9"</td><td>1</td></tr>
+              <tr><td><strong>D1</strong></td><td>Main Entrance (Double)</td><td>3'-9" × 7'-6"</td><td>1</td></tr>
+              <tr><td><strong>D2</strong></td><td>Bedrooms, Kitchen, Guest</td><td>3'-0" × 7'-0"</td><td>4</td></tr>
+              <tr><td><strong>D3</strong></td><td>All 4 Bathrooms / WC</td><td>2'-6" × 7'-0"</td><td>4</td></tr>
+              <tr><td><strong>W1</strong></td><td>Bedroom / Living Windows</td><td>4'-6" × 4'-0"</td><td>6</td></tr>
+              <tr><td><strong>W2</strong></td><td>Kitchen Windows</td><td>3'-6" × 3'-6"</td><td>2</td></tr>
+              <tr><td><strong>V1</strong></td><td>Bathroom / WC Ventilators</td><td>2'-0" × 1'-9"</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. WALL & STRUCTURAL SCHEDULE -->
+      <div class="sched-box">
+        <div class="sched-title t-amber">कॉलम, दीवार व सीढ़ी विवरण (Wall &amp; Structural Schedule)</div>
+        <div class="sched-body">
+          <ul class="notes">
+            <li><strong>Plot Size:</strong> 34'-11" × 34'-1" (~35' × 34', 1,190 Sq.Ft)</li>
+            <li><strong>Outer Walls:</strong> 9" (230mm) First-class Brick Masonry</li>
+            <li><strong>Inner Walls:</strong> 4.5" (115mm) Partition Brick Wall</li>
+            <li><strong>RCC Columns:</strong> 16 Nos. (9" × 12" with 12mm/16mm TMT)</li>
+            <li><strong>Plinth Height:</strong> 2'-0" above 30' Road level</li>
+            <li><strong>Floor-to-Slab Height:</strong> 10'-6" (Roof Slab: 5" thick RCC)</li>
+            <li><strong>Clockwise U-Stairs:</strong> 6'-0" × 9'-6" (Riser 7", Tread 10")</li>
+            <li><strong>Mid-Landing Height:</strong> 7'-2" clear above floor for Back West Gate</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. CONTRACTOR / SITE NOTES -->
+      <div class="sched-box">
+        <div class="sched-title t-green">ठेकेदार व मिस्त्री हेतु निर्देश (Site Building Notes)</div>
+        <div class="sched-body">
+          <ul class="notes">
+            <li>सभी माप फीट व इंच में हैं; निर्माण से पहले साइट पर नाप जांच लें।</li>
+            <li>दोनों मास्टर बेडरूम के बीच 2 अटैच लैट-बाथ (5'-10" × 5'-10") हैं, जिनके दरवाजे अपने-अपने बेडरूम में खुलेंगे।</li>
+            <li>सीढ़ी क्लॉक-वाइज U-शेप में है: पहली फ्लाइट पश्चिम की ओर चढ़ेगी और मिड-लैंडिंग (7'-2" ऊंचाई) के नीचे पश्चिम दिशा में बैक गेट लगेगा।</li>
+            <li>सभी बाथरूम व किचन में प्रॉपर वॉटरप्रूफिंग व ड्रेनेज स्लोप दें।</li>
+            <li>सीवर व रेन-वॉटर पाइप का ढलान पूर्व (30' रोड) की ओर रखें।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT TITLE FOOTER -->
+    <div class="footer-block">
+      <h3>परियोजना (PROJECT): 35' × 34' ईस्ट-फेसिंग रेजिडेंशियल होम | संपूर्ण निर्माण वर्किंग ड्राइंग (A-Z Details)</h3>
+      <div>
+        <strong>Key Highlights:</strong> 2 Master Bedrooms (12' × 13') • 2 Attached Lat-Baths Between Rooms (5.8' × 5.8') • Common WC &amp; Bath • Clockwise U-Stairs with Back West Gate • Dining (10.7' × 12.1') • Kitchen (10' × 10') • Living Hall (10' × 11.7') • Guest Room (10' × 10') • Car Porch (10.7' × 10').
+      </div>
+      <div class="sig-row">
+        <div><div class="sig-line">मालिक के हस्ताक्षर (Client Signature)</div></div>
+        <div><div class="sig-line">आर्किटेक्ट / इंजीनियर (Architect)</div></div>
+        <div><div class="sig-line">ठेकेदार (Contractor / Mistri)</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
